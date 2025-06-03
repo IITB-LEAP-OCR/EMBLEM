@@ -1,0 +1,17 @@
+doclayout_yolo==0.0.2
+matplotlib==3.10.3
+numpy==2.2.6
+onnxruntime==1.19.2
+packaging==25.0
+pandas==2.2.3
+Pillow==7.0.0
+pycocotools==2.0.8
+scipy==1.15.3
+seaborn==0.13.2
+submitit==1.5.3
+torch==2.1.1+cpu
+torchvision==0.16.1+cpu
+tqdm==4.66.5
+transformers==4.45.0
+ultralytics==8.2.103
+
