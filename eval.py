@@ -87,9 +87,9 @@ def evaluate(model_name: str, tuning_type: str, dataset_dir: str, mode: str, iou
 # Example usage
 if __name__ == "__main__":
     evaluate(
-        model_name="tatr",
+        model_name="doclayout",
         tuning_type="ftn",
-        dataset_dir="/home/dhruv/Projects/TD-Dataset/TEST-CTDAR-A",
+        dataset_dir="/home/cse/Projects/TD-Datasets/TEST-CTDAR-A",
         mode="raw",
         iou=0.5
     )
