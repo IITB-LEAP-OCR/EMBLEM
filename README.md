@@ -22,7 +22,7 @@ pip install -r requirements.txt
 
 ---
 
-## Step 3: Run Inference
+### Step 3: Run Inference
 
 To run inference, use the `infer.py` script:
 
@@ -30,7 +30,7 @@ To run inference, use the `infer.py` script:
 python3 infer.py
 ```
 
-## 📊 Step 4: Run Evaluation
+### Step 4: Run Evaluation
 
 To evaluate any of the supported models on a test dataset, use the `eval.py` script:
 
@@ -38,20 +38,20 @@ To evaluate any of the supported models on a test dataset, use the `eval.py` scr
 python3 eval.py
 ```
 
-## Model Nomenclature
+### Model Nomenclature
 
 Each of the following models can be used in three tuning configurations:
 
-### Models Supported:
+#### Models Supported:
 - YOLOv5 (yolo)
 - Table Transformer (tatr)
 - DocLayout
 
-### Tuning Types:
+#### Tuning Types:
 - `ptn` — Pretrained (off-the-shelf model without any finetuning)
 - `ftn` — Finetuned on raw/original training images
 - `emblem` — Finetuned on masked training images (EMBLEM masking strategy)
 
-### Inference Modes:
+#### Inference Modes:
 - `raw` — Use the original, unmasked document images (**recommended**)
 - `masked` — Use masked document images (used for ablation studies)
