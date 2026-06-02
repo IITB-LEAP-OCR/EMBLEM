@@ -165,7 +165,7 @@ def infer(model, base_model, tuning, img_path, postprocessors):
 if __name__ == "__main__":
     base_model = 'doclayout'        # Options: 'yolo', 'doclayout', 'tatr'
     tuning = 'ftn'             # Options: 'ptn', 'ftn', 'emblem'
-    img_path = '/home/dhruv/Projects/EMBLEM/sample/image.jpg'
+    img_path = 'sample/image.jpg'
 
     model, postprocessors = load_model(base_model, tuning)
     boxes = infer(model, base_model, tuning, img_path, postprocessors)
