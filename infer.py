@@ -163,7 +163,7 @@ def infer(model, base_model, tuning, img_path, postprocessors):
 
 # ---- Example usage ----
 if __name__ == "__main__":
-    base_model = 'tatr'        # Options: 'yolo', 'doclayout', 'tatr'
+    base_model = 'doclayout'        # Options: 'yolo', 'doclayout', 'tatr'
     tuning = 'ftn'             # Options: 'ptn', 'ftn', 'emblem'
     img_path = '/home/dhruv/Projects/EMBLEM/sample/image.jpg'
 

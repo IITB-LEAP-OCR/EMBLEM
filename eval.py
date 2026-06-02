@@ -56,6 +56,10 @@ def get_table_annots_from_id(annots, img_id):
 
 def evaluate(model_name: str, tuning_type: str, dataset_dir: str, mode: str, iou = 0.5):
     # Load annotations
+    print(model_name)
+    print(tuning_type)
+    print(iou)
+    print()
     dataset_path = dataset_dir + '/' + mode
     annot_path = os.path.join(dataset_path, "annotations.json")
     with open(annot_path, "r") as f:
@@ -67,10 +71,18 @@ def evaluate(model_name: str, tuning_type: str, dataset_dir: str, mode: str, iou
 
     model, postprocessors = load_model(model_name, tuning_type)
 
+    preds = {}
+
     for img_path in tqdm.tqdm(image_list):
         img_id = get_img_id_from_annots(annots, img_path)
         gt_bboxes = get_table_annots_from_id(annots, img_id)
+        if not len(gt_bboxes):
+            N = N - 1
+            continue
         det_bboxes = infer(model, model_name, tuning_type, img_path, postprocessors)
+        preds[img_path.split('/')[-1]] = det_bboxes
+        with open("emblem-doclayout-preds.json", "w") as json_file:
+            json.dump(preds, json_file, indent=4)
         p, r = calculate_metrics(gt_bboxes, det_bboxes, iou)
         P += p
         R += r
@@ -82,14 +94,15 @@ def evaluate(model_name: str, tuning_type: str, dataset_dir: str, mode: str, iou
     print(f"Precision: {pr:.4f}")
     print(f"Recall:    {rc:.4f}")
     print(f"F1 Score:  {f1:.4f}")
+    print(f"Entries: {N}")
 
 
 # Example usage
 if __name__ == "__main__":
     evaluate(
-        model_name="tatr",
-        tuning_type="ftn",
-        dataset_dir="/home/dhruv/Projects/TD-Dataset/TEST-CTDAR-A",
+        model_name="doclayout",
+        tuning_type="emblem",
+        dataset_dir="/home/dhruv/Projects/TD-Dataset/TEST-MANDALA",
         mode="raw",
         iou=0.5
     )
